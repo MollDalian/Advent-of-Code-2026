@@ -1,67 +1,60 @@
 from pathlib import Path
 
 
-def count_squares(forest: str) -> int:
-    """Part 1: number of grid-aligned squares with a tree on all four corners."""
-    # For every row, the set of columns that contain a tree
-    rows = [
-        {x for x, c in enumerate(line) if c == "#"}
-        for line in forest.split()
-    ]
+def find_trees(forest: str) -> set:
+    """All tree positions in the map as (x, y)."""
+    trees = set()
+    for y, line in enumerate(forest.split()):
+        for x, c in enumerate(line):
+            if c == "#":
+                trees.add((x, y))
+    return trees
 
+
+def count_squares(forest: str) -> int:
+    """Part 1: squares that line up with the grid."""
+    trees = find_trees(forest)
     total = 0
 
-    # Pick every pair of rows as the top and bottom side of a square
-    for top in range(len(rows)):
-        for bottom in range(top + 1, len(rows)):
-            # A square is as wide as it is high
-            size = bottom - top
-            # Columns that have a tree in both rows
-            both = rows[top] & rows[bottom]
-            # Every such column with another one exactly `size` to its right
-            # gives one square
-            total += sum(x + size in both for x in both)
+    # See every tree as a possible top left corner and try all sizes
+    width = len(forest.split()[0])
+    height = len(forest.split())
+    for x, y in trees:
+        for size in range(1, min(width - x, height - y)):
+            # top right, bottom left and bottom right must be trees too
+            if (
+                (x + size, y) in trees
+                and (x, y + size) in trees
+                and (x + size, y + size) in trees
+            ):
+                total += 1
 
     return total
 
 
 def count_rotated_squares(forest: str) -> int:
-    """Part 2: number of squares at any rotation with a tree on all four corners."""
-    trees = {
-        (x, y)
-        for y, line in enumerate(forest.split())
-        for x, c in enumerate(line) if c == "#"
-    }
-
+    """Part 2: squares can now be rotated as well."""
+    trees = find_trees(forest)
     total = 0
 
-    # Take every ordered pair of trees as one side of a square, from a to b
+    # Two trees form one side of a square, that fixes the other two corners
     for ax, ay in trees:
         for bx, by in trees:
+            # a tree with itself is not a side
             if (ax, ay) == (bx, by):
                 continue
-            # Turning the side a -> b by 90 degrees gives (-dy, dx), which leads
-            # to the other two corners. Always turning the same way means that
-            # the square lies on one fixed side of a -> b.
-            dx, dy = bx - ax, by - ay
+
+            # rotate the side 90 degrees: (dx, dy) becomes (-dy, dx)
+            dx = bx - ax
+            dy = by - ay
             if (ax - dy, ay + dx) in trees and (bx - dy, by + dx) in trees:
                 total += 1
 
-    # Every square is found four times, once for each of its sides
+    # each square got counted once for each of its 4 sides
     return total // 4
 
 
-# Examples from the puzzle description, part 2
-assert count_rotated_squares("#...# ..... ..... ..... #...#") == 1
-assert count_rotated_squares(".#... ....# ..... #.... ...#.") == 1
-assert count_rotated_squares("..#.. ..... #...# ..... ..#..") == 1
-assert count_rotated_squares("....#.. ....... #...... ....... ......# ....... ..#....") == 1
-assert count_rotated_squares("#..#..# ....... ....... #..#..# ....... ....... #..#..#") == 6
-assert count_rotated_squares("..#.... ....#.. .#....# ...#... #....#. ..#.... ....#..") == 6
-assert count_rotated_squares("#.### .##.# ##.## .#.#. .##.#") == 5
-assert count_rotated_squares(" ".join(["#######"] * 7)) == 196
-
-# Examples from the puzzle description, part 1
+# Examples from the puzzle, part 1
 assert count_squares("#...# ..... ..... ..... #...#") == 1
 assert count_squares(".#..# ..... ..... .#..#") == 1
 assert count_squares("..... ..... ..... .##.. .##..") == 1
@@ -72,6 +65,16 @@ assert count_squares("#...#.. ....... ..#...# ....... #...#.. ....... ..#...#") 
 assert count_squares(".##.. .##.# ..... #.##. ..##.") == 2
 assert count_squares("#.#.# ..... #.#.# ..... #.#.#") == 5
 assert count_squares("##### ##### ##### ##### #####") == 30
+
+# Examples from the puzzle, part 2
+assert count_rotated_squares("#...# ..... ..... ..... #...#") == 1
+assert count_rotated_squares(".#... ....# ..... #.... ...#.") == 1
+assert count_rotated_squares("..#.. ..... #...# ..... ..#..") == 1
+assert count_rotated_squares("....#.. ....... #...... ....... ......# ....... ..#....") == 1
+assert count_rotated_squares("#..#..# ....... ....... #..#..# ....... ....... #..#..#") == 6
+assert count_rotated_squares("..#.... ....#.. .#....# ...#... #....#. ..#.... ....#..") == 6
+assert count_rotated_squares("#.### .##.# ##.## .#.#. .##.#") == 5
+assert count_rotated_squares(" ".join(["#######"] * 7)) == 196
 
 # Read the puzzle input that sits next to this script
 puzzle_input = Path(__file__).with_name("advent_2026_3_input.txt").read_text()
