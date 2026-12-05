@@ -36,7 +36,25 @@ def sum_reachable(buttons: str) -> int:
     return sum(reachable(buttons))
 
 
-# Examples from the puzzle description
+def sum_all_reachable(buttons: str) -> int:
+    """Part 2: as many presses as we like, on a screen of four digits."""
+    seen = {0}
+    todo = [0]
+
+    # Push every button on every new number, until nothing new shows up
+    while todo:
+        value = todo.pop()
+        for button in buttons.split():
+            result = press(value, button)
+            # a button that would not fit on the screen does nothing
+            if result <= 9999 and result not in seen:
+                seen.add(result)
+                todo.append(result)
+
+    return sum(seen)
+
+
+# Examples from the puzzle description, part 1
 assert press(0, "[3]") == 3
 assert press(3, "[3]") == 33
 assert press(0, "[*11]") == 0
@@ -55,6 +73,10 @@ assert reachable("[9] [*9] [/2] [1->9] [oct] [bksp]") == {
 }
 assert sum_reachable("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
 
+# Example from the puzzle description, part 2
+assert sum_all_reachable("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35332647
+
 # Read the puzzle input that sits next to this script
 puzzle_input = Path(__file__).with_name("advent_2026_5_input.txt").read_text()
 print(sum_reachable(puzzle_input))  # part 1
+print(sum_all_reachable(puzzle_input))  # part 2
