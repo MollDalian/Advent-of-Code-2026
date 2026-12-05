@@ -33,6 +33,7 @@ one puzzle a day, with a hot chocolate within reach. ☕
 | 🤖 2 | A robot hopping between coloured waypoints | [advent_2026_2.py](Day%202/advent_2026_2.py) |
 | 🌲 3 | Finding squares of trees in a forest | [advent_2026_3.py](Day%203/advent_2026_3.py) |
 | 🦌 4 | Repairing barcodes with missing colours | [advent_2026_4.py](Day%204/advent_2026_4.py) |
+| 🍪 5 | Pushing the buttons of a fancy microwave | [advent_2026_5.py](Day%205/advent_2026_5.py) |
 
 ## 🛷 Running a solution
 
