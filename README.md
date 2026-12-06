@@ -37,8 +37,10 @@ one puzzle a day, with a hot chocolate within reach. ☕
 
 ## 🛷 Running a solution
 
-All you need is Python 3, no extra packages. Each script reads the input file
-that sits next to it and prints the answers:
+All you need is Python 3, no extra packages. Puzzle inputs are personal to each
+account and Advent of Code asks people not to share them, so they are not in this
+repository. Download yours from the puzzle page and save it next to the script as
+`advent_2026_N_input.txt`. Each script reads that file and prints the answers:
 
 ```bash
 python "Day 1/advent_2026_1.py"
@@ -49,7 +51,7 @@ python "Day 1/advent_2026_1.py"
 ```text
 Day N/
 ├── advent_2026_N.py          # the solution
-└── advent_2026_N_input.txt   # my puzzle input
+└── advent_2026_N_input.txt   # your puzzle input (not committed)
 ```
 
 ## 🔔 Season's greetings

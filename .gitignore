@@ -1,3 +1,6 @@
+# Advent of Code asks people not to share puzzle inputs
+*_input.txt
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
