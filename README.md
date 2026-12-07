@@ -34,6 +34,8 @@ one puzzle a day, with a hot chocolate within reach. ☕
 | 🌲 3 | Finding squares of trees in a forest | [advent_2026_3.py](Day%203/advent_2026_3.py) |
 | 🦌 4 | Repairing barcodes with missing colours | [advent_2026_4.py](Day%204/advent_2026_4.py) |
 | 🍪 5 | Pushing the buttons of a fancy microwave | [advent_2026_5.py](Day%205/advent_2026_5.py) |
+| 💡 6 | Untangling a grid of wired-up lights | [advent_2026_6.py](Day%206/advent_2026_6.py) |
+| 🌋 7 | Following directions to a buried shovel | [advent_2026_7.py](Day%207/advent_2026_7.py) |
 
 ## 🛷 Running a solution
 
