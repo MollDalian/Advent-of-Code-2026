@@ -37,6 +37,7 @@ one puzzle a day, with a hot chocolate within reach. ☕
 | 💡 6 | Untangling a grid of wired-up lights | [advent_2026_6.py](Day%206/advent_2026_6.py) |
 | 🌋 7 | Following directions to a buried shovel | [advent_2026_7.py](Day%207/advent_2026_7.py) |
 | 🚂 8 | Growing a password for the mountain pass | [advent_2026_8.py](Day%208/advent_2026_8.py) |
+| 🍦 9 | Repairing the mainboard of a broken soft serve machine | [advent_2026_9.py](Day%209/advent_2026_9.py) |
 
 ## 🛷 Running a solution
 
