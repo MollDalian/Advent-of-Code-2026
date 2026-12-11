@@ -3,21 +3,6 @@ from pathlib import Path
 
 LINE = re.compile(r"acc = (?:acc \+ (-?\d+)|(-?\d+) - acc)(?: if acc ([<>]) (-?\d+))?")
 
-EXAMPLE = """\
-acc = acc + 48 if acc < 460
-acc = 1538 - acc
-acc = 2109 - acc if acc > 1055
-acc = acc + 513
-acc = acc + -8 if acc > 1554
-acc = 3937 - acc
-acc = 4773 - acc if acc > 2385
-acc = acc + 1 if acc > 2380
-acc = 4765 - acc if acc < 2382
-acc = acc + -1 if acc < 2384
-acc = 4769 - acc if acc < 2385
-acc = acc + -359
-"""
-
 
 def run(program: str, acc: int) -> int:
     """Execute every instruction from top to bottom on the accumulator."""
@@ -80,8 +65,25 @@ def count_inputs(program: str, target: int) -> int:
     return sum(hi - lo + 1 for lo, hi in wanted)
 
 
-assert run(EXAMPLE, 2026) == 3545
-assert count_inputs(EXAMPLE, 2026) == 40
+# Example from the puzzle description, part 1
+example = """\
+acc = acc + 48 if acc < 460
+acc = 1538 - acc
+acc = 2109 - acc if acc > 1055
+acc = acc + 513
+acc = acc + -8 if acc > 1554
+acc = 3937 - acc
+acc = 4773 - acc if acc > 2385
+acc = acc + 1 if acc > 2380
+acc = 4765 - acc if acc < 2382
+acc = acc + -1 if acc < 2384
+acc = 4769 - acc if acc < 2385
+acc = acc + -359
+"""
+assert run(example, 2026) == 3545
+
+# Example from the puzzle description, part 2
+assert count_inputs(example, 2026) == 40
 
 # Read the puzzle input that sits next to this script
 puzzle_input = Path(__file__).with_name("advent_2026_11_input.txt").read_text()
