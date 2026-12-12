@@ -40,6 +40,7 @@ one puzzle a day, with a hot chocolate within reach. ☕
 | 🍦 9 | Repairing the mainboard of a broken soft serve machine | [advent_2026_9.py](Day%209/advent_2026_9.py) |
 | 🏠 10 | Steering robots through a maze into their shelters | [advent_2026_10.py](Day%2010/advent_2026_10.py) |
 | 📦 11 | Running warehouse logistics software forwards and backwards | [advent_2026_11.py](Day%2011/advent_2026_11.py) |
+| 🏭 12 | Finding the way through an endlessly recursive workshop | [advent_2026_12.py](Day%2012/advent_2026_12.py) |
 
 ## 🛷 Running a solution
 
